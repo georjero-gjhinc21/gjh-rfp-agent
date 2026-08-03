@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/600-italic.css";
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  --desk: #14171f;
+  --desk-raised: #1c2029;
+  --desk-line: #2b3040;
+  --paper: #f7f4ea;
+  --paper-dim: #efece0;
+  --paper-line: #ddd7c4;
+  --ink: #1d2130;
+  --ink-soft: #565241;
+  --stamp: #1f6f5c;
+  --stamp-dim: #16503f;
+  --stamp-tint: #e4efe9;
+  --seal: #c9a227;
+  --seal-tint: #f6ecc9;
+  --alert: #b23a2e;
+  --alert-tint: #f6e4e1;
+}
+
+@theme inline {
+  --color-desk: var(--desk);
+  --color-desk-raised: var(--desk-raised);
+  --color-desk-line: var(--desk-line);
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-paper-line: var(--paper-line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-stamp: var(--stamp);
+  --color-stamp-dim: var(--stamp-dim);
+  --color-stamp-tint: var(--stamp-tint);
+  --color-seal: var(--seal);
+  --color-seal-tint: var(--seal-tint);
+  --color-alert: var(--alert);
+  --color-alert-tint: var(--alert-tint);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(255,255,255,0.04), transparent 45%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 8px);
+}
+
+.paper-shadow {
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 30px 60px -20px rgba(0,0,0,0.55),
+    0 4px 16px rgba(0,0,0,0.3);
+}
+
+.stamp-pop {
+  animation: stampPop 480ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+@keyframes stampPop {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-pop {
+    animation: none;
+  }
+}
+
+::selection {
+  background: var(--stamp);
+  color: var(--paper);
+}
+
+/* Proposal draft markdown */
+.prose-draft h1, .prose-draft h2, .prose-draft h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-weight: 600;
+}
+.prose-draft h1 { font-size: 1.5rem; margin: 1.4rem 0 0.6rem; }
+.prose-draft h2 { font-size: 1.2rem; margin: 1.3rem 0 0.5rem; border-bottom: 1px solid var(--paper-line); padding-bottom: 0.3rem; }
+.prose-draft h3 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+.prose-draft p { margin: 0.6rem 0; line-height: 1.65; }
+.prose-draft ul, .prose-draft ol { margin: 0.6rem 0 0.6rem 1.3rem; line-height: 1.6; }
+.prose-draft li { margin: 0.2rem 0; }
+.prose-draft strong { color: var(--ink); font-weight: 600; }
+.prose-draft code { font-family: var(--font-mono); background: var(--paper-dim); padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 0.85em; }
