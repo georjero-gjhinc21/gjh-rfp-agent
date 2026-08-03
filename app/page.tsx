@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import StageTracker from "@/components/StageTracker";
 import UploadStage from "@/components/UploadStage";
 import AnalysisStage from "@/components/AnalysisStage";
@@ -9,7 +9,7 @@ import ResponseStage from "@/components/ResponseStage";
 import { DEFAULT_MODEL_ID } from "@/lib/models";
 import type { AnalysisResult, StageId } from "@/lib/types";
 
-function docketNumber() {
+function generateDocketNumber() {
   const now = new Date();
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, "0");
@@ -19,7 +19,10 @@ function docketNumber() {
 }
 
 export default function Home() {
-  const [docket] = useState(docketNumber);
+  const [docket, setDocket] = useState<string>("");
+  useEffect(() => {
+    setDocket(generateDocketNumber());
+  }, []);
   const [stage, setStage] = useState<StageId>("intake");
   const [reached, setReached] = useState<StageId[]>(["intake"]);
 
